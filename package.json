@@ -27,7 +27,7 @@
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-turbo": "2.11.13",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "husky": "9.1.7",
     "inquirer": "9.3.8",
     "jiti": "2.7.0",
