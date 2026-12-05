@@ -111,6 +111,7 @@ vi.mock('jsdom', () => ({
 import { InnertubeSessionService } from './innertube-session.service.js';
 
 const originalFetch = global.fetch;
+const nodeNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
 
 function createClient(
   visitorData: string | undefined,
@@ -284,6 +285,9 @@ describe('InnertubeSessionService', () => {
     Reflect.deleteProperty(globalThis, 'origin');
     Reflect.deleteProperty(globalThis, '__bg_vm_loaded');
     Reflect.deleteProperty(globalThis, 'yt');
+    if (nodeNavigator) {
+      Object.defineProperty(globalThis, 'navigator', nodeNavigator);
+    }
     global.fetch = originalFetch;
     vi.restoreAllMocks();
   });
@@ -383,6 +387,15 @@ describe('InnertubeSessionService', () => {
       expect(logSpy).not.toHaveBeenCalledWith(
         expect.stringContaining('visitor-data-1'),
       );
+    });
+
+    it("shadows Node's built-in navigator with the jsdom navigator for BotGuard", async () => {
+      expect(Reflect.has(globalThis, 'navigator')).toBe(true);
+      queueSessionBuild('visitor-data-1', 'session-po-token-1', 'init');
+
+      await service.onModuleInit();
+
+      expect(globalThis.navigator).toBe(dom.window.navigator);
     });
 
     it('passes a parsed cookies.txt header to both Innertube clients when cookiesPath is readable', async () => {
