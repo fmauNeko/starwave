@@ -204,13 +204,13 @@ export class InnertubeSessionService implements OnModuleInit {
       window: this.dom.window,
     });
 
-    /* v8 ignore next 6 */
-    if (!Reflect.has(globalThis, 'navigator')) {
-      Object.defineProperty(globalThis, 'navigator', {
-        configurable: true,
-        value: this.dom.window.navigator,
-      });
-    }
+    // Node >= 21 ships its own global navigator (userAgent "Node.js/<major>") and BotGuard reads
+    // it through globalThis. YouTube rejects PO tokens attested with it: SABR answers with stream
+    // protection status 2 and stops after the ~1 MB cold-start allowance. Always shadow it.
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: this.dom.window.navigator,
+    });
   }
 
   private setYtConfig(config: Record<string, unknown>): void {

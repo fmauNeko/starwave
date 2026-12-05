@@ -48,7 +48,7 @@ jobs:
     strategy:
       matrix: ${{ fromJson(needs.release.outputs.docker_matrix) }}
     steps:
-      - uses: Codex-/return-dispatch@85e564d60eaec3cc4aca885373d510cfe4bd5b19 # v4.0.1
+      - uses: Codex-/return-dispatch@dd352db2be5d18e1b8e1731826d4a4c394e38b5f # v4.1.0
         id: dispatch
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -71,7 +71,7 @@ jobs:
     strategy:
       matrix: ${{ fromJson(needs.release.outputs.helm_matrix) }}
     steps:
-      - uses: Codex-/return-dispatch@85e564d60eaec3cc4aca885373d510cfe4bd5b19 # v4.0.1
+      - uses: Codex-/return-dispatch@dd352db2be5d18e1b8e1731826d4a4c394e38b5f # v4.1.0
         id: dispatch
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -107,7 +107,7 @@ jobs:
       - name: Generate GitHub App token
         if: steps.extract.outputs.has_bot_release == 'true'
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -161,7 +161,7 @@ jobs:
     steps:
       - name: Await Docker release
         if: ${{ needs.docker-release.outputs.run_id != '' }}
-        uses: Codex-/await-remote-run@bb04140a0965ec5532845d826a74dc5f075f891b # v3.0.0
+        uses: Codex-/await-remote-run@b67ab68e99bd903f2a7d4792b055e5aec5a4f4f5 # v3.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           repo: ${{ github.event.repository.name }}
@@ -170,7 +170,7 @@ jobs:
           run_timeout_seconds: 1800
 
       - name: Await Helm release
-        uses: Codex-/await-remote-run@bb04140a0965ec5532845d826a74dc5f075f891b # v3.0.0
+        uses: Codex-/await-remote-run@b67ab68e99bd903f2a7d4792b055e5aec5a4f4f5 # v3.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           repo: ${{ github.event.repository.name }}
