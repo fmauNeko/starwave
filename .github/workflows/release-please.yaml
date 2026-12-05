@@ -26,12 +26,15 @@ jobs:
         id: release
       - name: Generate matrix output
         id: matrix
+        # The outputs embed release notes built from commit messages: pass them through env,
+        # never interpolate them into the script (a quote breaks bash and allows injection).
+        env:
+          RELEASE_OUTPUTS: ${{ toJson(steps.release.outputs) }}
         run: |
-          outputs='${{ toJson(steps.release.outputs) }}'
           echo "::group::Input"
-          echo "$outputs"
+          echo "$RELEASE_OUTPUTS"
           echo "::endgroup::"
-          targets=$(jq -n --argjson r "$outputs" '
+          targets=$(jq -n --argjson r "$RELEASE_OUTPUTS" '
             (($r.paths_released // "[]") | fromjson? // []) |
             map(. as $p | {path:$p, name:($p|split("/")|last), tag_name:($r[$p+"--tag_name"] // "")})
           ')
