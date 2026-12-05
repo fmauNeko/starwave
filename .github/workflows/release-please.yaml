@@ -85,30 +85,16 @@ jobs:
 
   update-chart-appversion:
     name: Update Helm chart appVersion
-    if: ${{ needs.release.outputs.prs_created == 'true' }}
+    # Runs on every push to main (no prs_created gate), so a sync that a failed or
+    # no-op run skipped is caught up by the next push instead of being lost.
     runs-on: ubuntu-latest
     needs: [release]
+    concurrency:
+      group: update-chart-appversion
     outputs:
       updated: ${{ steps.update.outputs.updated }}
     steps:
-      - name: Extract pending bot version from PR
-        id: extract
-        env:
-          PR_JSON: ${{ needs.release.outputs.pr }}
-        run: |
-          # Parse PR body to find bot version: <summary>bot: X.Y.Z</summary>
-          BOT_VERSION=$(echo "$PR_JSON" | jq -r '.body' | grep -oP '<summary>bot: \K[0-9]+\.[0-9]+\.[0-9]+' | head -1)
-          if [ -n "$BOT_VERSION" ]; then
-            echo "bot_version=$BOT_VERSION" >> $GITHUB_OUTPUT
-            echo "has_bot_release=true" >> $GITHUB_OUTPUT
-            echo "Found pending bot release: $BOT_VERSION"
-          else
-            echo "has_bot_release=false" >> $GITHUB_OUTPUT
-            echo "No pending bot release found in PR"
-          fi
-
       - name: Generate GitHub App token
-        if: steps.extract.outputs.has_bot_release == 'true'
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -116,38 +102,61 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.extract.outputs.has_bot_release == 'true'
         with:
           ref: main
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
 
-      - name: Check and update Chart.yaml appVersion
-        if: steps.extract.outputs.has_bot_release == 'true'
-        id: update
+      - name: Resolve target bot version
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          BOT_VERSION="${{ steps.extract.outputs.bot_version }}"
+          # A bot release pending in the open release PR wins, so the chart ships with it;
+          # otherwise use the last released bot version from the manifest.
+          PR_BODY=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head release-please--branches--main --state open --json body --jq '.[0].body // ""')
+          PENDING=$(printf '%s\n' "$PR_BODY" | grep -oP '<summary>bot: \K[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
+          RELEASED=$(jq -r '."apps/bot" // ""' .release-please-manifest.json)
+          BOT_VERSION="${PENDING:-$RELEASED}"
+          if ! [[ "$BOT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Could not resolve the bot version (pending: '$PENDING', released: '$RELEASED')"
+            exit 1
+          fi
+          if [ -n "$PENDING" ]; then SOURCE="pending release PR"; else SOURCE=".release-please-manifest.json"; fi
+          echo "Target bot version: $BOT_VERSION (from $SOURCE)"
+          echo "bot_version=$BOT_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check and update Chart.yaml appVersion
+        id: update
+        env:
+          BOT_VERSION: ${{ steps.target.outputs.bot_version }}
+        run: |
           CURRENT_APP_VERSION=$(grep -oP '^appVersion: \K.*' charts/starwave/Chart.yaml)
 
-          echo "Pending bot version: $BOT_VERSION"
+          echo "Target bot version: $BOT_VERSION"
           echo "Current appVersion: $CURRENT_APP_VERSION"
 
           if [ "$CURRENT_APP_VERSION" = "$BOT_VERSION" ]; then
-            echo "appVersion already matches pending bot version, skipping update"
-            echo "updated=false" >> $GITHUB_OUTPUT
+            echo "appVersion already matches, skipping update"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          elif [ "$(printf '%s\n' "$CURRENT_APP_VERSION" "$BOT_VERSION" | sort -V | tail -1)" != "$BOT_VERSION" ]; then
+            echo "::warning::appVersion $CURRENT_APP_VERSION is newer than $BOT_VERSION, not downgrading"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
           else
             echo "Updating appVersion from $CURRENT_APP_VERSION to $BOT_VERSION"
             sed -i "s/^appVersion:.*/appVersion: ${BOT_VERSION}/" charts/starwave/Chart.yaml
-            echo "updated=true" >> $GITHUB_OUTPUT
+            echo "updated=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and push
         if: steps.update.outputs.updated == 'true'
+        env:
+          BOT_VERSION: ${{ steps.target.outputs.bot_version }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add charts/starwave/Chart.yaml
-          git commit -m "fix(chart): sync appVersion to ${{ steps.extract.outputs.bot_version }}"
+          git commit -m "fix(chart): sync appVersion to ${BOT_VERSION}"
           git push
 
   renovate-webhook:
