@@ -274,6 +274,8 @@ Key validations:
 3. Chart packaged to `.cr-release-packages/`
 4. Pushed to GHCR as OCI artifact
 
+`appVersion` follows the bot: every push to `main` runs the `update-chart-appversion` job, which sets it to the bot version pending in the open release PR, or else to the last released one from `.release-please-manifest.json`, and commits `fix(chart): sync appVersion to X.Y.Z` when it differs (it never downgrades). That commit gives the chart its own patch release, so the published chart always deploys the latest bot image.
+
 ### Using from GHCR
 
 ```bash
