@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.7](https://github.com/fmauNeko/starwave/compare/chart-starwave@v0.6.6...chart-starwave@v0.6.7) (2026-12-05)
+
+
+### Bug Fixes
+
+* **chart:** sync appVersion to 2.0.2 ([3380ba1](https://github.com/fmauNeko/starwave/commit/3380ba1df468cd592e18938aea2a6e559b2819bd))
+* **chart:** sync appVersion to 2.0.2 ([1059cc7](https://github.com/fmauNeko/starwave/commit/1059cc72d190bcfde2507a941a5a43881aca9c50))
+
 ## [0.6.6](https://github.com/fmauNeko/starwave/compare/chart-starwave@v0.6.5...chart-starwave@v0.6.6) (2026-11-04)
 
 
