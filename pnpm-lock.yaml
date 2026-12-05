@@ -273,8 +273,8 @@ importers:
         specifier: 0.2.0
         version: 0.2.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       arkregex:
-        specifier: 0.0.15
-        version: 0.0.15
+        specifier: 0.0.16
+        version: 0.0.16
       arktype:
         specifier: 2.2.10
         version: 2.2.10
@@ -2932,6 +2932,9 @@ packages:
 
   arkregex@0.0.15:
     resolution: {integrity: sha512-mu9vS4b8kTipqr2AfVIL1NYhGH47CZgPdYFzB762lu4/dsxm7hmNsN3ayDahcM9OhepOpTQc+W744yh4KE+mAw==}
+
+  arkregex@0.0.16:
+    resolution: {integrity: sha512-bKgnKWTy8PRnVbovq1VUgLXJcWOiLraIZRxvvN8Hgf5abj4+cntTurZ6WkbHQz+Cc791nbl3DXllOa5SsLVlHw==}
 
   arktype@2.2.10:
     resolution: {integrity: sha512-xfum3++1RGjULFBeeXph3XrejEhAfswZlpH/V5m324j8aZ/53tHUd8OPCXE1v5iU/2UEkn/ZDFUT0Exkjv96xA==}
@@ -8283,6 +8286,8 @@ snapshots:
   arkregex@0.0.15:
     dependencies:
       '@ark/util': 0.56.9
+
+  arkregex@0.0.16: {}
 
   arktype@2.2.10:
     dependencies:
