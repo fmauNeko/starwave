@@ -1,5 +1,43 @@
 # Changelog
 
+## [2.0.2](https://github.com/fmauNeko/starwave/compare/bot@v2.0.1...bot@v2.0.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **bot:** attest BotGuard with jsdom's navigator instead of Node's ([c8a348b](https://github.com/fmauNeko/starwave/commit/c8a348b580e996f6027e23ee6b07b58197252954))
+* **bot:** attest BotGuard with jsdom's navigator instead of Node's ([9e980e4](https://github.com/fmauNeko/starwave/commit/9e980e43e31b158eecb8ccdd52b0d809969dba06))
+* **deps:** switch jsdom canvas backend to @napi-rs/canvas ([260ec60](https://github.com/fmauNeko/starwave/commit/260ec60322278c96ce6abef4e8dd71f200eb8244))
+* **deps:** update dependency @napi-rs/canvas to v1.1.1 ([#914](https://github.com/fmauNeko/starwave/issues/914)) ([7471134](https://github.com/fmauNeko/starwave/commit/7471134820a3bcc76a717e5df1ad865b3ec57610))
+* **deps:** update dependency @napi-rs/canvas to v1.2.0 ([#951](https://github.com/fmauNeko/starwave/issues/951)) ([8fe6111](https://github.com/fmauNeko/starwave/commit/8fe611194e6ced15c61f769d36805e68c6f6c832))
+* **deps:** update dependency @napi-rs/canvas to v1.2.1 ([#956](https://github.com/fmauNeko/starwave/issues/956)) ([1b73c27](https://github.com/fmauNeko/starwave/commit/1b73c27449708cef997079787dc0cc0a36671a27))
+* **deps:** update dependency @nestjs/event-emitter to v12.0.2 ([#889](https://github.com/fmauNeko/starwave/issues/889)) ([95fd7d8](https://github.com/fmauNeko/starwave/commit/95fd7d8656b6a5632a7f922987c04be3a51fbad4))
+* **deps:** update dependency @nestjs/event-emitter to v12.0.3 ([#923](https://github.com/fmauNeko/starwave/issues/923)) ([585a805](https://github.com/fmauNeko/starwave/commit/585a8050773879bf9aa0226fd6f8197f17ae6b63))
+* **deps:** update dependency @nestjs/schedule to v12.0.3 ([#890](https://github.com/fmauNeko/starwave/issues/890)) ([9dbe62c](https://github.com/fmauNeko/starwave/commit/9dbe62cb3b8cb0e8a2ea0cb303472fec9a6ff653))
+* **deps:** update dependency @nestjs/schedule to v12.0.4 ([#924](https://github.com/fmauNeko/starwave/issues/924)) ([8ed7834](https://github.com/fmauNeko/starwave/commit/8ed7834c952048325388ab2d9baf05e6a4079257))
+* **deps:** update dependency @snazzah/davey to v0.2.0 ([#870](https://github.com/fmauNeko/starwave/issues/870)) ([f9fa7cf](https://github.com/fmauNeko/starwave/commit/f9fa7cf9b4bebeded46cdb4c23cf42a886deef5f))
+* **deps:** update dependency arkregex to v0.0.15 ([#939](https://github.com/fmauNeko/starwave/issues/939)) ([0a895c3](https://github.com/fmauNeko/starwave/commit/0a895c30f3d3475c845b1f4fd9bea44b25c2d3ea))
+* **deps:** update dependency arktype to v2.2.10 ([#940](https://github.com/fmauNeko/starwave/issues/940)) ([e5edb5a](https://github.com/fmauNeko/starwave/commit/e5edb5a8117bec063ac278864a12ae8d1d8e6375))
+* **deps:** update dependency discord-api-types to v0.38.58 ([#899](https://github.com/fmauNeko/starwave/issues/899)) ([34da58a](https://github.com/fmauNeko/starwave/commit/34da58af0414fb3743fe25a99f554b02e6fd4633))
+* **deps:** update dependency discord-api-types to v0.38.59 ([#917](https://github.com/fmauNeko/starwave/issues/917)) ([b6c8b25](https://github.com/fmauNeko/starwave/commit/b6c8b2522268ed3d31412f91b36a8273079834af))
+* **deps:** update dependency discord-api-types to v0.38.60 ([#949](https://github.com/fmauNeko/starwave/issues/949)) ([8a1315c](https://github.com/fmauNeko/starwave/commit/8a1315c4e4c5cb7e4f8f584da80df008c029544d))
+* **deps:** update dependency discord-api-types to v0.38.62 ([#976](https://github.com/fmauNeko/starwave/issues/976)) ([07da284](https://github.com/fmauNeko/starwave/commit/07da2849185d9440b0d8bb1df8a2aa0bbfb6c7c0))
+* **deps:** update dependency discord.js to v14.28.1 ([#877](https://github.com/fmauNeko/starwave/issues/877)) ([e467ada](https://github.com/fmauNeko/starwave/commit/e467adafc277e7dde9af1afd026417da84bbb6c2))
+* **deps:** update dependency googlevideo to v5.1.0 ([#974](https://github.com/fmauNeko/starwave/issues/974)) ([124437b](https://github.com/fmauNeko/starwave/commit/124437b50a343e0109fb26ea77e8263d936117e6))
+* **deps:** update dependency jsdom to v31 ([8b97088](https://github.com/fmauNeko/starwave/commit/8b9708804025a7d33a4788ab7db3ee662c8af353))
+* **deps:** update dependency jsdom to v31 ([f3e6794](https://github.com/fmauNeko/starwave/commit/f3e67942d7c676854e07afc644b67aedec450694))
+* **deps:** update dependency jsdom to v31.0.1 ([#920](https://github.com/fmauNeko/starwave/issues/920)) ([542bf10](https://github.com/fmauNeko/starwave/commit/542bf101fd420cfa39a74acdcab1d3842b781d58))
+* **deps:** update nest monorepo ([#878](https://github.com/fmauNeko/starwave/issues/878)) ([3f881ea](https://github.com/fmauNeko/starwave/commit/3f881ea65ba656e652b416974861bb2abf5a6df5))
+* **deps:** update nest monorepo ([#892](https://github.com/fmauNeko/starwave/issues/892)) ([a2fcb5f](https://github.com/fmauNeko/starwave/commit/a2fcb5f3f7455598789b09ddf7a78dfda63c69be))
+* **deps:** update nest monorepo ([#947](https://github.com/fmauNeko/starwave/issues/947)) ([0f56327](https://github.com/fmauNeko/starwave/commit/0f56327567f99623708ae18de84fcf60dba863f4))
+* **deps:** update nest monorepo ([#962](https://github.com/fmauNeko/starwave/issues/962)) ([e31dfb7](https://github.com/fmauNeko/starwave/commit/e31dfb77be79d1f18243996d1862f790bb34e956))
+* **deps:** update nest monorepo to v12.4.1 ([#901](https://github.com/fmauNeko/starwave/issues/901)) ([09bbf70](https://github.com/fmauNeko/starwave/commit/09bbf70bae9ba473998fc82cef2341acd9d50845))
+* **deps:** update nest monorepo to v12.4.2 ([#903](https://github.com/fmauNeko/starwave/issues/903)) ([e404ab5](https://github.com/fmauNeko/starwave/commit/e404ab5003e7b73c8f35a31d4a3182d89fcbfb00))
+* **deps:** update nest monorepo to v12.5.0 ([#916](https://github.com/fmauNeko/starwave/issues/916)) ([0e43863](https://github.com/fmauNeko/starwave/commit/0e438637b00deae0b2b2378b2f327ad5a1bb046d))
+* **deps:** update nest monorepo to v12.5.1 ([#936](https://github.com/fmauNeko/starwave/issues/936)) ([a609579](https://github.com/fmauNeko/starwave/commit/a60957921ef0372283b053b590077160c7d58efe))
+* **deps:** update nest monorepo to v12.6.1 ([#957](https://github.com/fmauNeko/starwave/issues/957)) ([9ee54b0](https://github.com/fmauNeko/starwave/commit/9ee54b019f3aa5926dfc1ce9bbf0d76bc2fb8294))
+* **deps:** update nest monorepo to v12.6.2 ([#959](https://github.com/fmauNeko/starwave/issues/959)) ([c9504dd](https://github.com/fmauNeko/starwave/commit/c9504dd933b2d14c7498d17ace3d77c1d4903268))
+
 ## [2.0.1](https://github.com/fmauNeko/starwave/compare/bot@v2.0.0...bot@v2.0.1) (2026-11-04)
 
 
