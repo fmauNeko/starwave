@@ -22,7 +22,7 @@
     "@commitlint/cz-commitlint": "21.3.0",
     "@commitlint/types": "21.3.0",
     "@eslint/js": "10.0.1",
-    "commitizen": "5.0.1",
+    "commitizen": "5.0.2",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
