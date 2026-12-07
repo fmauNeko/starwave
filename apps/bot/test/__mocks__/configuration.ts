@@ -1,4 +1,4 @@
-import { type } from 'arktype';
+import { type, TraversalError } from 'arktype';
 import fs from 'node:fs';
 import path from 'node:path';
 import { JsonConfig, configSchema } from '../../src/config/config.type.js';
@@ -12,7 +12,7 @@ export default (): JsonConfig => {
   const validationResult = configSchema.json(JSON.parse(jsonFileContent));
 
   if (validationResult instanceof type.errors) {
-    throw validationResult.toTraversalError();
+    throw new TraversalError(validationResult);
   }
 
   return validationResult;
