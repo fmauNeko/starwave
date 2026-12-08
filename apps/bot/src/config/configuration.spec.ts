@@ -1,3 +1,4 @@
+import { TraversalError } from 'arktype';
 import { fs, vol } from 'memfs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -96,7 +97,7 @@ describe('configuration loader', () => {
     };
     vol.fromJSON({ [configPath]: JSON.stringify(invalidConfig) });
 
-    await expect(loadConfig()).rejects.toThrow();
+    await expect(loadConfig()).rejects.toThrow(TraversalError);
   });
 
   it('throws when config root is not an object', async () => {
@@ -146,7 +147,7 @@ describe('configuration loader', () => {
     process.env.BOT__DISCORD__GUILDS_SETTINGS__123__THEME__ACCENT_COLOR =
       'blue';
 
-    await expect(loadConfig()).rejects.toThrow();
+    await expect(loadConfig()).rejects.toThrow(TraversalError);
   });
 
   it('validates env with allowed NODE_ENV values', async () => {
@@ -162,7 +163,7 @@ describe('configuration loader', () => {
       validateEnv: (env: Record<string, unknown>) => unknown;
     };
 
-    expect(() => validateEnv({ NODE_ENV: 'invalid' })).toThrow();
+    expect(() => validateEnv({ NODE_ENV: 'invalid' })).toThrow(TraversalError);
   });
 });
 

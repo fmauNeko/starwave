@@ -1,4 +1,4 @@
-import { type } from 'arktype';
+import { type, TraversalError } from 'arktype';
 import fs from 'node:fs';
 import path from 'node:path';
 import { EnvConfig, JsonConfig, configSchema } from './config.type.js';
@@ -18,7 +18,7 @@ export default (): JsonConfig => {
   const validationResult = configSchema.json(mergedConfig);
 
   if (validationResult instanceof type.errors) {
-    throw validationResult.toTraversalError();
+    throw new TraversalError(validationResult);
   }
 
   return validationResult;
@@ -28,7 +28,7 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
   const validationResult = configSchema.env(env);
 
   if (validationResult instanceof type.errors) {
-    throw validationResult.toTraversalError();
+    throw new TraversalError(validationResult);
   }
 
   return validationResult;
