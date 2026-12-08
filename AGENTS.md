@@ -8,9 +8,10 @@
 | Structure   | `apps/*` (deployables), `packages/*` (shared libs)                  |
 | Active Apps | `apps/bot` - NestJS Discord bot · `apps/web` - Vue 3 SPA (scaffold) |
 | Stack       | TypeScript (ESM), Node >=24, pnpm 11+                               |
+| Toolchain   | mise (`mise.toml`): Node, pnpm, cocogitto, Helm                     |
 | Testing     | Vitest (unit); bot e2e via Vitest, web e2e via Playwright           |
 | Linting     | ESLint 10 flat config + Prettier; oxlint also on `apps/web`         |
-| Commits     | Conventional Commits via Husky + Commitlint                         |
+| Commits     | Conventional Commits via Husky + Cocogitto (`cog`)                  |
 | CI/CD       | GitHub Actions → GHCR (Docker + Helm)                               |
 
 Each app/package maintains its own AGENTS.md with domain-specific guidance. Always use the nearest one.
@@ -18,7 +19,8 @@ Each app/package maintains its own AGENTS.md with domain-specific guidance. Alwa
 ## Quick Reference
 
 ```bash
-# Setup
+# Setup (install mise first: https://mise.jdx.dev/getting-started.html)
+mise install              # Node, pnpm, cocogitto, Helm (pinned in mise.toml)
 pnpm install
 
 # Development
@@ -83,6 +85,21 @@ vi.mocked(service.otherMethod).mockReturnValue({});
 - Prefer existing packages over new dependencies
 - Security-sensitive deps (Discord tokens, API keys) via config files or env vars, never hardcoded
 
+### Toolchain
+
+- [mise](https://mise.jdx.dev/) pins the dev tools in `mise.toml`: Node, pnpm, cocogitto (`cog`) and Helm. The develop CI workflow installs the same versions with `jdx/mise-action`
+- Run `mise install` after cloning and whenever `mise.toml` changes. Activate mise in your shell (`mise activate`) or put its shims directory on `PATH` so these versions win over global installs
+- pnpm is pinned twice, in `mise.toml` and in the `packageManager` field of `package.json` (which the bot's Dockerfile installs): change both together; Renovate updates them in one PR
+- Personal tool overrides go in `mise.local.toml`, which is gitignored
+
+### Commit Messages
+
+- [Conventional Commits](https://www.conventionalcommits.org/), checked by the Husky `commit-msg` hook with [cocogitto](https://docs.cocogitto.io/) (`cog verify`, configured in `cog.toml`)
+- The hook runs `mise exec cocogitto -- cog verify`, so it uses the `cog` pinned in `mise.toml` and installs it on first use; without mise on `PATH`, every commit is rejected
+- Commit with plain `git commit`, or let cog build the message: `cog commit feat "add queue command" bot` from a mise-activated shell (or prefixed with `mise exec --`). Not on Windows yet: it fails with `os error 193` while any git hook is installed, see [cocogitto#556](https://github.com/cocogitto/cocogitto/issues/556)
+- Types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`
+- Git's merge messages and `fixup!`/`squash!`/`amend!` commits pass as-is; git's default `Revert "..."` message does not, so reword it as `revert: ...`
+
 ## Branching & PR Workflow
 
 | Branch      | Purpose             | Merges To            |
@@ -145,6 +162,7 @@ lint → unit-tests ─┬→ docker build+push (dev tags)
 ```
 
 - Runs: lint, unit tests (with coverage), e2e tests
+- Tools: Node and pnpm from `mise.toml` via `jdx/mise-action`; the pnpm store is cached with `actions/cache`
 - Builds: Docker image per app via matrix, pushes to GHCR with branch tags
 - Matrix: Auto-discovers apps via `turbo ls --filter=./apps/*`, builds `./apps/<app>/Dockerfile`
 - `apps/bot` ships a production Dockerfile; `apps/web` has only a placeholder stub Dockerfile (not a real image yet, and not Helm-deployed)

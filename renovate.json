@@ -16,6 +16,11 @@
       "description": "Suites packages must be upgraded together",
       "matchPackageNames": ["@suites/**"],
       "groupName": "suites monorepo"
+    },
+    {
+      "description": "pnpm is pinned in both package.json (packageManager) and mise.toml: update them together",
+      "matchDepNames": ["pnpm"],
+      "groupName": "pnpm"
     }
   ]
 }
