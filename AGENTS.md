@@ -88,6 +88,7 @@ vi.mocked(service.otherMethod).mockReturnValue({});
 ### Toolchain
 
 - [mise](https://mise.jdx.dev/) pins the dev tools in `mise.toml`: Node, pnpm, cocogitto (`cog`) and Helm. The develop CI workflow installs the same versions with `jdx/mise-action`
+- `mise.lock` records each tool's download URL and checksum per platform, and CI installs from it in locked mode. Renovate refreshes it with tool bumps; after editing `mise.toml` by hand, run `mise lock`
 - Run `mise install` after cloning and whenever `mise.toml` changes. Activate mise in your shell (`mise activate`) or put its shims directory on `PATH` so these versions win over global installs
 - pnpm is pinned twice, in `mise.toml` and in the `packageManager` field of `package.json` (which the bot's Dockerfile installs): change both together; Renovate updates them in one PR
 - Personal tool overrides go in `mise.local.toml`, which is gitignored
@@ -163,6 +164,7 @@ lint → unit-tests ─┬→ docker build+push (dev tags)
 
 - Runs: lint, unit tests (with coverage), e2e tests
 - Tools: Node and pnpm from `mise.toml` via `jdx/mise-action`; the pnpm store is cached with `actions/cache`
+- Turbo cache: each job keeps `.turbo/cache` in `actions/cache`, so packages whose inputs did not change replay their lint and test results instead of re-running them. `mise.toml` is a turbo global dependency, so a tool bump re-runs everything
 - Builds: Docker image per app via matrix, pushes to GHCR with branch tags
 - Matrix: Auto-discovers apps via `turbo ls --filter=./apps/*`, builds `./apps/<app>/Dockerfile`
 - `apps/bot` ships a production Dockerfile; `apps/web` has only a placeholder stub Dockerfile (not a real image yet, and not Helm-deployed)
