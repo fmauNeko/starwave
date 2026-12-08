@@ -164,6 +164,7 @@ lint → unit-tests ─┬→ docker build+push (dev tags)
 
 - Runs: lint, unit tests (with coverage), e2e tests
 - Tools: Node and pnpm from `mise.toml` via `jdx/mise-action`; the pnpm store is cached with `actions/cache`
+- Turbo cache: each job keeps `.turbo/cache` in `actions/cache`, so packages whose inputs did not change replay their lint and test results instead of re-running them. `mise.toml` is a turbo global dependency, so a tool bump re-runs everything
 - Builds: Docker image per app via matrix, pushes to GHCR with branch tags
 - Matrix: Auto-discovers apps via `turbo ls --filter=./apps/*`, builds `./apps/<app>/Dockerfile`
 - `apps/bot` ships a production Dockerfile; `apps/web` has only a placeholder stub Dockerfile (not a real image yet, and not Helm-deployed)
