@@ -1,0 +1,4 @@
+#:schema https://docs.cocogitto.io/cog-schema.json
+
+ignore_merge_commits = true
+ignore_fixup_commits = true

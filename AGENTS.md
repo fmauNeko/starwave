@@ -10,7 +10,7 @@
 | Stack       | TypeScript (ESM), Node >=24, pnpm 11+                               |
 | Testing     | Vitest (unit); bot e2e via Vitest, web e2e via Playwright           |
 | Linting     | ESLint 10 flat config + Prettier; oxlint also on `apps/web`         |
-| Commits     | Conventional Commits via Husky + Commitlint                         |
+| Commits     | Conventional Commits via Husky + Cocogitto (`cog`)                  |
 | CI/CD       | GitHub Actions → GHCR (Docker + Helm)                               |
 
 Each app/package maintains its own AGENTS.md with domain-specific guidance. Always use the nearest one.
@@ -20,6 +20,7 @@ Each app/package maintains its own AGENTS.md with domain-specific guidance. Alwa
 ```bash
 # Setup
 pnpm install
+cargo install --locked cocogitto   # `cog` for the commit-msg hook (or brew/pacman/nix)
 
 # Development
 pnpm run start:dev        # All apps in watch mode
@@ -82,6 +83,14 @@ vi.mocked(service.otherMethod).mockReturnValue({});
 
 - Prefer existing packages over new dependencies
 - Security-sensitive deps (Discord tokens, API keys) via config files or env vars, never hardcoded
+
+### Commit Messages
+
+- [Conventional Commits](https://www.conventionalcommits.org/), checked by the Husky `commit-msg` hook with [cocogitto](https://docs.cocogitto.io/) (`cog verify`, configured in `cog.toml`)
+- `cog` is a standalone binary, not an npm dependency: [install it](https://docs.cocogitto.io/#installation) once per machine; if it is missing from `PATH`, the hook rejects every commit
+- Commit with plain `git commit`, or let cog build the message: `cog commit feat "add queue command" bot` (not on Windows yet: it fails with `os error 193` while any git hook is installed, see [cocogitto#556](https://github.com/cocogitto/cocogitto/issues/556))
+- Types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`
+- Git's merge messages and `fixup!`/`squash!`/`amend!` commits pass as-is; git's default `Revert "..."` message does not, so reword it as `revert: ...`
 
 ## Branching & PR Workflow
 
