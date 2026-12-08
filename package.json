@@ -29,7 +29,7 @@
     "eslint-plugin-turbo": "2.11.13",
     "globals": "17.15.0",
     "husky": "9.1.7",
-    "inquirer": "9.3.8",
+    "inquirer": "14.3.1",
     "jiti": "2.7.0",
     "prettier": "3.10.2",
     "turbo": "2.11.13",
