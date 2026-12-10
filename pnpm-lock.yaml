@@ -270,8 +270,8 @@ importers:
         specifier: 14.28.1
         version: 14.28.1
       googlevideo:
-        specifier: 5.1.0
-        version: 5.1.0
+        specifier: 5.2.0
+        version: 5.2.0
       jsdom:
         specifier: 31.0.1
         version: 31.0.1(@napi-rs/canvas@1.2.1)(@noble/hashes@1.8.0)
@@ -3591,8 +3591,8 @@ packages:
     resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
     engines: {node: '>=18'}
 
-  googlevideo@5.1.0:
-    resolution: {integrity: sha512-6PmBl/qpSozytAIVdfsFagoE7B1Nn6bwEM52nKpYZhLag9WGlXbQi15QKSOet/l2pD1eSqyqzRaGM/lMTzt17Q==}
+  googlevideo@5.2.0:
+    resolution: {integrity: sha512-Hwm8+wSyBs3JDgq2m4x7LHRs0muhKTUKKN+0C/hwQ2YaOnzy91IHjfGY43uED2uhT6sIlkABDNkZ5JyNi7svWQ==}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -8478,7 +8478,7 @@ snapshots:
 
   globals@17.15.0: {}
 
-  googlevideo@5.1.0:
+  googlevideo@5.2.0:
     dependencies:
       '@bufbuild/protobuf': 2.17.0
 
