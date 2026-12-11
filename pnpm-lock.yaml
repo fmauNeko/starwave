@@ -255,8 +255,8 @@ importers:
         specifier: 0.2.0
         version: 0.2.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       arkregex:
-        specifier: 0.0.20
-        version: 0.0.20
+        specifier: 0.0.21
+        version: 0.0.21
       arktype:
         specifier: 3.0.4
         version: 3.0.4
@@ -2818,8 +2818,8 @@ packages:
     resolution: {integrity: sha512-6WxZv61e68WtkWfKkZSMJ85ErP5DKMr2O8J9cJ9AF/55fAJKq4PzPyVCmP26LGqtqyYhbLcZCAwlUiACYl0sZQ==}
     engines: {node: ^22.13.0 || >=24, npm: '>=10'}
 
-  arkregex@0.0.20:
-    resolution: {integrity: sha512-2CkuWH4Fh3GccndAYWpIsCjd2U4WjZ537jsScfhgzO4aLPPrHM1tC/KK0nPd1XWQr50LStzeimYv6PVko4Lb5w==}
+  arkregex@0.0.21:
+    resolution: {integrity: sha512-+MRUo8K33zNPrd4al9j4oHpPp2v4Gd97UtzOz3yP/FpVsicK6u9hr+7/r9krLYV22rKBGAxMkE7dBuXi70lNrQ==}
 
   arktype@3.0.4:
     resolution: {integrity: sha512-oPr5Oea7N8ssQ36QxBQ6PSHe7dOhGy+h1ub3AYQea5l/Ej+LSKYRsCn8m+YL4tJDRrwKpJNLWghzrHfLxBeyJw==}
@@ -7722,7 +7722,7 @@ snapshots:
 
   argsclopts@1.1.1: {}
 
-  arkregex@0.0.20: {}
+  arkregex@0.0.21: {}
 
   arktype@3.0.4: {}
 
