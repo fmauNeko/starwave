@@ -1,4 +1,4 @@
-FROM node:lts-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS node-base
+FROM node:lts-alpine@sha256:6316205c61940e2821a5baabed2268a84599ab9e14b220781104dcadc62eae84 AS node-base
 
 WORKDIR /app
 
