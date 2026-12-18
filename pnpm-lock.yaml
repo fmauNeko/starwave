@@ -255,8 +255,8 @@ importers:
         specifier: 0.2.1
         version: 0.2.1
       arkregex:
-        specifier: 0.0.23
-        version: 0.0.23
+        specifier: 0.0.24
+        version: 0.0.24
       arktype:
         specifier: 3.0.7
         version: 3.0.7
@@ -2818,8 +2818,8 @@ packages:
     resolution: {integrity: sha512-6WxZv61e68WtkWfKkZSMJ85ErP5DKMr2O8J9cJ9AF/55fAJKq4PzPyVCmP26LGqtqyYhbLcZCAwlUiACYl0sZQ==}
     engines: {node: ^22.13.0 || >=24, npm: '>=10'}
 
-  arkregex@0.0.23:
-    resolution: {integrity: sha512-TYjkafs7JjoX2zWg7MO3BUUTjkjZM39O/q8dkiIZPtoDDW8AX2mKbKsUiLw0pCG6gf0yJgmDBe5ck01wkNb98Q==}
+  arkregex@0.0.24:
+    resolution: {integrity: sha512-l93+o2DsLcplOx+1T1t+TuPj4PIyNccO16QSsX9OjWT2wzJ+9Ba3xdLbwwgvpRjZ5/Snvv5uNWcKN+lJfjss8Q==}
 
   arktype@3.0.7:
     resolution: {integrity: sha512-IEVnYOc2NbEVUktQ6TfIhZL7zzHhl5vZnSQDCjjsZrqZ4BEuHwXLf9wlAjAbPqgRotNE9u3rh6er1+bJ0iCsLA==}
@@ -7721,7 +7721,7 @@ snapshots:
 
   argsclopts@1.1.1: {}
 
-  arkregex@0.0.23: {}
+  arkregex@0.0.24: {}
 
   arktype@3.0.7: {}
 
