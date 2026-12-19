@@ -258,8 +258,8 @@ importers:
         specifier: 0.0.26
         version: 0.0.26
       arktype:
-        specifier: 3.0.9
-        version: 3.0.9
+        specifier: 3.0.10
+        version: 3.0.10
       bgutils-js:
         specifier: 4.0.3
         version: 4.0.3
@@ -2821,8 +2821,8 @@ packages:
   arkregex@0.0.26:
     resolution: {integrity: sha512-4YKIUPY81hEfWuBiS90wxK+mYGnvrr6iX6WlBeIWELWufWELRtLNtrIjXw09KPDQDKtL+XAjXQZTAlfxA7TQaw==}
 
-  arktype@3.0.9:
-    resolution: {integrity: sha512-NKDNyPIgwXJuydAhUoio+wWWcjJ5d1wEQsQgcvq+bXVDNuOlbodz3u0JUTIq3+LTJA5or0DmSHsgrYcMO+GB0Q==}
+  arktype@3.0.10:
+    resolution: {integrity: sha512-PLhv5s5u3eOzejotzP3m8z0s09BL6bui0jPZdB6UcM4tTUSIa4BdelXoCM8L+fElTzqExMw9XHSQniPSUQ6meg==}
     hasBin: true
 
   array-timsort@1.0.3:
@@ -7727,7 +7727,7 @@ snapshots:
 
   arkregex@0.0.26: {}
 
-  arktype@3.0.9: {}
+  arktype@3.0.10: {}
 
   array-timsort@1.0.3: {}
 
