@@ -267,8 +267,8 @@ importers:
         specifier: 0.38.64
         version: 0.38.64
       discord.js:
-        specifier: 14.28.1
-        version: 14.28.1
+        specifier: 14.29.0
+        version: 14.29.0
       googlevideo:
         specifier: 5.2.0
         version: 5.2.0
@@ -277,7 +277,7 @@ importers:
         version: 31.3.0(@napi-rs/canvas@1.2.1)(@noble/hashes@1.8.2)
       necord:
         specifier: 7.1.2
-        version: 7.1.2(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.6)(discord-api-types@0.38.64)(discord.js@14.28.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+        version: 7.1.2(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.6)(discord-api-types@0.38.64)(discord.js@14.29.0)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       prism-media:
         specifier: 1.3.5
         version: 1.3.5(@discordjs/opus@0.11.0(supports-color@8.1.1))
@@ -706,8 +706,8 @@ packages:
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
 
-  '@discordjs/builders@1.15.0':
-    resolution: {integrity: sha512-AifaDWTw6WUDhKBn8E6mwwoyjDAcfsYq+ZE0nKSu1dMH1NLR22D3hGkNx+ctEv8NqHEHdAZnP5REteHDmn1lkA==}
+  '@discordjs/builders@1.16.0':
+    resolution: {integrity: sha512-QxXSh9U2iXKCRaNdzQasjJ/cDIellQ0V+NkKBgs6YZ8RB+cnw08nFQXPGqDki5rN+a9uO8rERjs73mhx59RzbQ==}
     engines: {node: '>=16.11.0'}
 
   '@discordjs/collection@1.5.3':
@@ -3222,8 +3222,8 @@ packages:
   discord-api-types@0.38.64:
     resolution: {integrity: sha512-86cY141WU4rnn8sa0wBrfth/p3k5fIxUSu4qAMD1R0gzDWlBfDGEhxT/mk7x4HXQ0SLSp8qpuYebbP6rUgydGg==}
 
-  discord.js@14.28.1:
-    resolution: {integrity: sha512-Je5OcqgurnIUQK4vR+gQnmzOf/lNQsD6d/UkV8ZOj+bFa5zJXPyiGXlbywp2EagwshVT18y7YNQNSRd3FjYkDw==}
+  discord.js@14.29.0:
+    resolution: {integrity: sha512-zx4AikaeHwGD5wePz4h7GO9cZ4mztuolSxkTurwbTkJPcVNeTj65na/oYE8SVskGHspi4ryvQeQq/HAkXw24PA==}
     engines: {node: '>=18'}
 
   dotenv-expand@13.0.0:
@@ -5784,7 +5784,7 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@discordjs/builders@1.15.0':
+  '@discordjs/builders@1.16.0':
     dependencies:
       '@discordjs/formatters': 0.6.2
       '@discordjs/util': 1.2.0
@@ -8117,9 +8117,9 @@ snapshots:
 
   discord-api-types@0.38.64: {}
 
-  discord.js@14.28.1:
+  discord.js@14.29.0:
     dependencies:
-      '@discordjs/builders': 1.15.0
+      '@discordjs/builders': 1.16.0
       '@discordjs/collection': 1.5.3
       '@discordjs/formatters': 0.6.2
       '@discordjs/rest': 2.6.3
@@ -9147,13 +9147,13 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  necord@7.1.2(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.6)(discord-api-types@0.38.64)(discord.js@14.28.1)(reflect-metadata@0.2.2)(rxjs@7.8.2):
+  necord@7.1.2(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.6)(discord-api-types@0.38.64)(discord.js@14.29.0)(reflect-metadata@0.2.2)(rxjs@7.8.2):
     dependencies:
       '@nestjs/common': 12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/core': 12.7.6(@nestjs/common@12.7.6(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.6)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nuxt/opencollective': 0.4.1
       discord-api-types: 0.38.64
-      discord.js: 14.28.1
+      discord.js: 14.29.0
       path-to-regexp: 9.0.1
       reflect-metadata: 0.2.2
       rxjs: 7.8.2
